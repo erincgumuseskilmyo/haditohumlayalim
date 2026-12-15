@@ -20,14 +20,14 @@
 // rektal palpasyon / vajinal muayenede saptanan bulguları (uterus tonusu,
 // serviks, ovaryum, folikül/kist gelişimi) ifade eder.
 
-export const DECISIONS = {
+const DECISIONS = {
   today: "Bugün Tohumla",
   wait12: "12 Saat Bekle",
   monitor: "Takip Et/Tedavi Et",
   noAI: "Tohumlama Yapma",
 };
 
-export const questions = [
+const questions = [
   {
     id: 1,
     difficulty: 1,
@@ -520,3 +520,6 @@ export const questions = [
       "Durma refleksinin gece yarısı (yaklaşık 02:00) başladığı ve iç muayenede olgun bir folikülün doğrulandığı bu vakada, sabah belirtilerin hafiflemesi östrusun bittiği değil ilerlediği anlamına gelir. Sığırcılıkta yaygın kullanılan Sabah-Akşam Kuralı gereği, kızgınlığı sabah tespit edilen ve iç muayenede folikülü olgun bulunan inekler o günün akşamı (yani 'bugün') tohumlanır.",
   },
 ];
+
+window.DECISIONS = DECISIONS;
+window.QUESTIONS_BANK = questions;

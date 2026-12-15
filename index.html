@@ -2,227 +2,563 @@
 <html lang="tr">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Bugün Tohumlanır mı? | Veteriner Teknikeri Eğitim Simülasyonu</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Bugün Tohumlanır mı? | Canlı Sınıf Quizi</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
 
+<canvas id="confetti-canvas" class="confetti-canvas" aria-hidden="true"></canvas>
+
 <div class="app" id="app">
 
-  <!-- ===================== ANA MENÜ ===================== -->
-  <section class="screen screen--menu is-active" id="screen-menu" aria-live="polite">
-    <div class="menu">
-      <div class="menu__badge">
-        <svg viewBox="0 0 48 48" class="menu__badge-icon" aria-hidden="true">
-          <path d="M24 4c-3 4-8 6-8 13 0 4 3 7 8 7s8-3 8-7c0-7-5-9-8-13Z" fill="currentColor" opacity="0.15"/>
-          <path d="M14 24c-4 3-6 8-6 13a16 16 0 0 0 32 0c0-5-2-10-6-13" stroke="currentColor" stroke-width="2.4" fill="none" stroke-linecap="round"/>
-          <circle cx="24" cy="22" r="6" stroke="currentColor" stroke-width="2.4" fill="none"/>
-          <path d="M24 30v14M17 40h14" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>
-        </svg>
-      </div>
-      <p class="menu__eyebrow">Klinik Karar Simülasyonu</p>
-      <h1 class="menu__title">Bugün Tohumlanır mı?</h1>
-      <p class="menu__subtitle">Veteriner Teknikeri Eğitim Simülasyonu</p>
-      <p class="menu__description">
-        Bir süt sığırcılığı işletmesinde görevli veteriner teknikeri gibi çalışın.
-        Klinik bulguları ve kızgınlık belirtilerini değerlendirerek
-        doğru suni tohumlama kararını verin. Her karar, gebelik oranınızı etkiler.
-      </p>
-
-      <div class="menu__stats">
-        <div class="menu__stat">
-          <span class="menu__stat-value">20+</span>
-          <span class="menu__stat-label">Klinik Vaka</span>
+  <!-- ===================== 1. GİRİŞ EKRANI (ÖĞRENCİ & ÖĞRETMEN) ===================== -->
+  <section class="screen screen--home is-active" id="screen-home" aria-live="polite">
+    <div class="home-shell">
+      <header class="home-hero">
+        <div class="brand-pill">
+          <span class="brand-pill__dot"></span>
+          <span>Canlı Klinik Karar Yarışması</span>
         </div>
-        <div class="menu__stat">
-          <span class="menu__stat-value">∞</span>
-          <span class="menu__stat-label">Süresiz</span>
-        </div>
-        <div class="menu__stat">
-          <span class="menu__stat-value">4</span>
-          <span class="menu__stat-label">Karar Seçeneği</span>
-        </div>
-      </div>
+        <h1 class="home-hero__title">Bugün Tohumlanır mı?</h1>
+        <p class="home-hero__subtitle">Doğum Bilgisi ve Suni Tohumlama • İnteraktif Sınıf Quizi</p>
+      </header>
 
-      <div class="menu__actions">
-        <button class="btn btn--primary btn--lg" id="btn-start">
-          <span>Oyuna Başla</span>
-          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        </button>
-        <button class="btn btn--ghost btn--lg" id="btn-how-to-play">Nasıl Oynanır</button>
-      </div>
-    </div>
-  </section>
+      <div class="home-grid">
+        <!-- ÖĞRENCİ KATILIM KARTI -->
+        <div class="join-card" id="join-card">
+          <div class="card-tag card-tag--player">📱 Öğrenci Girişi</div>
+          <h2 class="join-card__title">Yarışmaya Katıl</h2>
+          <p class="join-card__desc">Tahtadaki 6 haneli PIN kodunu ve <strong>Ad Soyad</strong> bilginizi girerek lobiye katılın.</p>
 
-  <!-- ===================== NASIL OYNANIR ===================== -->
-  <section class="screen screen--howto" id="screen-howto" aria-live="polite">
-    <div class="panel panel--narrow">
-      <h2 class="panel__title">Nasıl Oynanır</h2>
+          <form id="form-join" class="join-form" autocomplete="on" novalidate>
+            <div class="field">
+              <label for="input-pin" class="field__label">Oyun PIN Kodu</label>
+              <input
+                type="text"
+                id="input-pin"
+                class="field__input field__input--pin"
+                inputmode="numeric"
+                maxlength="7"
+                placeholder="000 000"
+                autocomplete="off"
+                required
+              >
+            </div>
 
-      <div class="howto__grid">
-        <div class="howto__item">
-          <div class="howto__icon howto__icon--exam" aria-hidden="true">🩺</div>
-          <h3>1. Vakayı İnceleyin</h3>
-          <p>Her vaka için hayvan numarası, ırk, laktasyon, doğum sonrası gün, iştah ve süt verimi gibi temel bilgilerle birlikte <strong>Dış Kızgınlık Belirtileri</strong> (davranış, vulva görünümü, dışarıdan görülen akıntı) ve <strong>İç Kızgınlık Belirtileri</strong> (rektal/vajinal muayenede saptanan uterus, serviks ve ovaryum bulguları) sunulur.</p>
+            <div class="field">
+              <label for="input-fullname" class="field__label">Adı Soyadı</label>
+              <input
+                type="text"
+                id="input-fullname"
+                class="field__input"
+                maxlength="42"
+                placeholder="Örn: Ayşe Yılmaz"
+                autocomplete="name"
+                required
+              >
+            </div>
+
+            <div class="form-alert" id="join-alert" hidden></div>
+
+            <button type="submit" class="btn btn--kahoot btn--lg btn--block" id="btn-join">
+              <span id="btn-join-text">Lobiye Katıl</span>
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+          </form>
         </div>
-        <div class="howto__item">
-          <div class="howto__icon howto__icon--decide" aria-hidden="true">⚖️</div>
-          <h3>2. Klinik Kararınızı Verin</h3>
-          <p>Süre sınırı olmadan klinik tabloyu bütün olarak değerlendirip dört seçenekten birini işaretleyin: <strong>Bugün Tohumla</strong>, <strong>12 Saat Bekle</strong>, <strong>Takip Et/Tedavi Et</strong> veya <strong>Tohumlama Yapma</strong>.</p>
-        </div>
-        <div class="howto__item">
-          <div class="howto__icon howto__icon--score" aria-hidden="true">📈</div>
-          <h3>3. Puan ve Gebelik Oranı</h3>
-          <p>Doğru kararlar <strong>+10 puan</strong> kazandırır ve gebelik oranınızı yükseltir. Yanlış kararlar <strong>−5 puan</strong> kaybettirir ve gebelik oranınızı düşürür.</p>
-        </div>
-        <div class="howto__item">
-          <div class="howto__icon howto__icon--feedback" aria-hidden="true">📋</div>
-          <h3>4. Klinik Geri Bildirim</h3>
-          <p>Her yanıttan sonra doğru kararı ve ayrıntılı klinik gerekçesini gösteren bir açıklama kartı görürsünüz. Amaç ezber değil, tabloyu analiz edebilmektir.</p>
-        </div>
-      </div>
 
-      <div class="howto__legend">
-        <span class="legend-chip legend-chip--today">Bugün Tohumla</span>
-        <span class="legend-chip legend-chip--wait12">12 Saat Bekle</span>
-        <span class="legend-chip legend-chip--monitor">Takip Et/Tedavi Et</span>
-        <span class="legend-chip legend-chip--no">Tohumlama Yapma</span>
-      </div>
+        <!-- ÖĞRETMEN / TAHTA KURULUM KARTI -->
+        <div class="host-setup-card" id="host-setup-card">
+          <div class="card-tag card-tag--host">🖥️ Öğretmen / Tahta Ekranı</div>
+          <h2 class="host-setup-card__title">Yeni Quiz Odası Kur</h2>
+          <p class="host-setup-card__desc">Projeksiyon veya akıllı tahtada PIN ve QR kodu açın. Herkes girince yarışmayı başlatın.</p>
 
-      <div class="panel__actions">
-        <button class="btn btn--primary btn--lg" id="btn-howto-start">Oyuna Başla</button>
-        <button class="btn btn--ghost" id="btn-howto-back">Ana Menüye Dön</button>
-      </div>
-    </div>
-  </section>
+          <div class="setup-options">
+            <div class="field">
+              <label for="select-duration" class="field__label">Soru Süresi</label>
+              <select id="select-duration" class="field__select">
+                <option value="20">20 Saniye (Hızlı)</option>
+                <option value="30">30 Saniye</option>
+                <option value="45" selected>45 Saniye (Önerilen)</option>
+                <option value="60">60 Saniye</option>
+                <option value="90">90 Saniye (Detaylı İnceleme)</option>
+                <option value="0">Süresiz (Manuel Bitir / Herkes Cevaplayınca)</option>
+              </select>
+            </div>
 
-  <!-- ===================== OYUN EKRANI ===================== -->
-  <section class="screen screen--game" id="screen-game" aria-live="polite">
-    <header class="hud">
-      <div class="hud__brand">
-        <span class="hud__brand-title">Bugün Tohumlanır mı?</span>
-        <span class="hud__brand-sub">Klinik Değerlendirme Paneli</span>
-      </div>
-
-      <div class="hud__metrics">
-        <div class="metric">
-          <span class="metric__label">Puan</span>
-          <span class="metric__value" id="hud-score">0</span>
-        </div>
-        <div class="metric">
-          <span class="metric__label">Gebelik Oranı</span>
-          <span class="metric__value metric__value--rate" id="hud-rate">%50</span>
-        </div>
-        <div class="metric">
-          <span class="metric__label">Vaka</span>
-          <span class="metric__value" id="hud-case">1 / 20</span>
-        </div>
-      </div>
-    </header>
-
-    <div class="progress-track" aria-hidden="true">
-      <div class="progress-track__fill" id="progress-fill"></div>
-    </div>
-
-    <main class="case-layout">
-      <article class="case-card" id="case-card">
-        <div class="case-card__top">
-          <div class="case-card__id">
-            <span class="case-card__eyebrow">Vaka Dosyası</span>
-            <h2 class="case-card__animal" id="case-animal">—</h2>
+            <div class="setup-row">
+              <div class="field">
+                <label for="select-count" class="field__label">Soru Sayısı</label>
+                <select id="select-count" class="field__select">
+                  <option value="5">5 Vaka (Kısa)</option>
+                  <option value="10">10 Vaka</option>
+                  <option value="15">15 Vaka</option>
+                  <option value="20" selected>Tüm Vakalar (20)</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="select-order" class="field__label">Vaka Sırası</label>
+                <select id="select-order" class="field__select">
+                  <option value="random" selected>Karışık</option>
+                  <option value="difficulty">Kolaydan Zora</option>
+                </select>
+              </div>
+            </div>
           </div>
-          <div class="case-card__tag" id="case-difficulty">Zorluk: —</div>
+
+          <button type="button" class="btn btn--primary btn--lg btn--block" id="btn-create-room">
+            <span>Tahta Ekranını Aç (PIN Oluştur)</span>
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" aria-hidden="true"><path d="M12 4v16m8-8H4" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
+          </button>
+
+          <div class="home-footer-links">
+            <button type="button" class="link-btn" id="btn-open-howto">Nasıl Oynanır?</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== 2. ÖĞRETMEN LOBİ EKRANI ===================== -->
+  <section class="screen screen--host-lobby" id="screen-host-lobby" aria-live="polite">
+    <div class="lobby-shell">
+      <div class="lobby-topbar">
+        <div class="lobby-brand">
+          <span class="lobby-brand__eyebrow">Canlı Sınıf Lobisi</span>
+          <h2 class="lobby-brand__title">Bugün Tohumlanır mı?</h2>
+        </div>
+        <div class="lobby-topbar__right">
+          <span class="net-badge" id="host-net-badge">
+            <span class="net-badge__dot"></span>
+            <span id="host-net-text">Bağlanıyor...</span>
+          </span>
+          <button type="button" class="icon-btn" id="btn-toggle-sound" title="Ses Efektleri">🔊 Ses Açık</button>
+          <button type="button" class="icon-btn icon-btn--danger" id="btn-host-cancel">Odadan Çık</button>
+        </div>
+      </div>
+
+      <!-- PIN & QR BANNER -->
+      <div class="pin-banner">
+        <div class="pin-banner__main">
+          <span class="pin-banner__label">1. Bağlantıyı Açın veya QR Kodu Okutun</span>
+          <div class="pin-banner__url-row">
+            <span class="pin-banner__url" id="lobby-join-url">—</span>
+            <button type="button" class="chip-btn" id="btn-copy-link">Bağlantıyı Kopyala</button>
+            <button type="button" class="chip-btn" id="btn-edit-url" title="QR Kod Adresini Değiştir">Adresi Düzenle</button>
+          </div>
+
+          <span class="pin-banner__label pin-banner__label--mt">2. Oyun PIN Kodu ile Ad Soyad Girin</span>
+          <div class="pin-display-row">
+            <div class="pin-digits" id="lobby-pin">--- ---</div>
+            <button type="button" class="chip-btn" id="btn-copy-pin">PIN Kopyala</button>
+          </div>
         </div>
 
-        <dl class="vitals-grid" id="vitals-grid">
-          <!-- JS ile doldurulur -->
-        </dl>
+        <div class="qr-box">
+          <div class="qr-box__canvas" id="lobby-qr" aria-label="Yarışmaya katılım QR kodu"></div>
+          <span class="qr-box__caption">Telefon Kamerasıyla Okutun</span>
+        </div>
+      </div>
+
+      <!-- KATILIMCI LİSTESİ -->
+      <div class="roster-panel">
+        <div class="roster-panel__header">
+          <div class="roster-count">
+            <span class="roster-count__num" id="lobby-player-count">0</span>
+            <span class="roster-count__label">Katılımcı Hazır</span>
+          </div>
+
+          <div class="roster-meta">
+            <span class="meta-pill" id="lobby-meta-questions">20 Vaka</span>
+            <span class="meta-pill" id="lobby-meta-timer">45 sn / soru</span>
+            <button type="button" class="chip-btn chip-btn--subtle" id="btn-add-bot" title="Tahtayı test etmek için örnek öğrenci ekler">+ Test Öğrencisi</button>
+          </div>
+        </div>
+
+        <div class="player-chips" id="lobby-player-list">
+          <!-- Katılan öğrencilerin Ad Soyad kartları buraya eklenir -->
+        </div>
+
+        <div class="roster-empty" id="lobby-empty">
+          <div class="roster-empty__pulse"></div>
+          <p>Öğrencilerin <strong>Ad Soyad</strong> girerek katılması bekleniyor... Herkes girince aşağıdaki butonla quizi başlatabilirsiniz.</p>
+        </div>
+      </div>
+
+      <div class="lobby-actions">
+        <button type="button" class="btn btn--kahoot btn--xl" id="btn-start-quiz" disabled>
+          <span id="btn-start-quiz-label">Katılımcı Bekleniyor...</span>
+          <svg viewBox="0 0 24 24" width="24" height="24" fill="none" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== 3. ÖĞRETMEN GERİ SAYIM GEÇİŞİ (3-2-1) ===================== -->
+  <section class="screen screen--countdown" id="screen-host-countdown" aria-live="assertive">
+    <div class="countdown-stage">
+      <span class="countdown-stage__progress" id="cd-question-label">Soru 1 / 20</span>
+      <h2 class="countdown-stage__animal" id="cd-animal-title">Vaka TR-0452 Hazırlanıyor</h2>
+      <div class="countdown-circle" id="cd-number">3</div>
+      <p class="countdown-stage__hint">Klinik bulguları dikkatle okuyup telefonunuzdan kararınızı seçin!</p>
+    </div>
+  </section>
+
+  <!-- ===================== 4. ÖĞRETMEN CANLI SORU EKRANI ===================== -->
+  <section class="screen screen--host-question" id="screen-host-question" aria-live="polite">
+    <div class="stage-shell">
+      <header class="stage-hud">
+        <div class="stage-hud__left">
+          <span class="stage-pill">PIN: <strong id="q-hud-pin">------</strong></span>
+          <span class="stage-qnum" id="q-hud-progress">Soru 1 / 20</span>
+        </div>
+
+        <div class="stage-timer" id="q-timer-box">
+          <span class="stage-timer__value" id="q-timer-value">45</span>
+          <span class="stage-timer__unit" id="q-timer-unit">sn</span>
+        </div>
+
+        <div class="stage-hud__right">
+          <div class="answer-counter">
+            <span class="answer-counter__value" id="q-answered-count">0 / 0</span>
+            <span class="answer-counter__label">Cevapladı</span>
+          </div>
+          <button type="button" class="btn btn--ghost btn--sm" id="btn-end-question">Soruyu Bitir →</button>
+        </div>
+      </header>
+
+      <div class="timer-bar-track">
+        <div class="timer-bar-fill" id="q-timer-bar"></div>
+      </div>
+
+      <!-- KLİNİK VAKA KARTI -->
+      <article class="case-card case-card--stage" id="host-case-card">
+        <div class="case-card__top">
+          <div>
+            <span class="case-card__eyebrow">Klinik Vaka Dosyası — Kararınız Nedir?</span>
+            <h2 class="case-card__animal" id="host-case-animal">TR-0452</h2>
+          </div>
+          <span class="case-card__tag" id="host-case-difficulty">Zorluk: Kolay</span>
+        </div>
+
+        <dl class="vitals-grid vitals-grid--stage" id="host-vitals-grid"></dl>
       </article>
 
-      <aside class="decision-panel">
-        <h3 class="decision-panel__title">Kararınız Nedir?</h3>
-        <!-- Seçenekler her vakada JS tarafından karıştırılarak oluşturulur (ölçme-değerlendirme güvenilirliği için sabit sırada durmaz) -->
-        <div class="decision-buttons" id="decision-buttons"></div>
-      </aside>
-    </main>
+      <!-- 4 KAHOOT SEÇENEK KARTI -->
+      <div class="kahoot-grid kahoot-grid--host" id="host-choices-grid"></div>
+    </div>
   </section>
 
-  <!-- ===================== SONUÇ POPUP ===================== -->
-  <div class="modal-overlay" id="feedback-overlay">
-    <div class="modal feedback-modal" role="dialog" aria-modal="true" aria-labelledby="feedback-title">
-      <div class="feedback-modal__badge" id="feedback-badge">
-        <span id="feedback-badge-icon">✓</span>
-      </div>
-      <h3 class="feedback-modal__title" id="feedback-title">Doğru</h3>
-      <p class="feedback-modal__points" id="feedback-points">+10 Puan</p>
+  <!-- ===================== 5. ÖĞRETMEN SORU SONUCU & KLİNİK GEREKÇE ===================== -->
+  <section class="screen screen--host-reveal" id="screen-host-reveal" aria-live="polite">
+    <div class="stage-shell">
+      <header class="stage-hud">
+        <div class="stage-hud__left">
+          <span class="stage-qnum" id="rev-hud-progress">Soru 1 / 20 Sonucu</span>
+          <span class="stage-pill" id="rev-animal-badge">TR-0452</span>
+        </div>
+        <div class="stage-hud__right">
+          <button type="button" class="btn btn--kahoot btn--lg" id="btn-to-leaderboard">
+            <span id="btn-to-leaderboard-label">İlk 3 Sıralamayı Gör</span>
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+        </div>
+      </header>
 
-      <div class="feedback-modal__answer">
-        <span class="feedback-modal__answer-label">Doğru Karar</span>
-        <span class="feedback-modal__answer-value" id="feedback-correct-answer">—</span>
-      </div>
+      <div class="reveal-layout">
+        <!-- CEVAP DAĞILIM GRAFİĞİ -->
+        <div class="dist-card">
+          <h3 class="dist-card__title">Sınıf Cevap Dağılımı</h3>
+          <div class="dist-bars" id="rev-dist-bars"></div>
+        </div>
 
-      <div class="feedback-modal__explanation">
-        <h4>Klinik Gerekçe</h4>
-        <p id="feedback-explanation">—</p>
+        <!-- DOĞRU KARAR VE KLİNİK GEREKÇE -->
+        <div class="explanation-card">
+          <div class="explanation-card__correct">
+            <span class="explanation-card__label">✓ Doğru Klinik Karar</span>
+            <strong class="explanation-card__answer" id="rev-correct-text">Bugün Tohumla</strong>
+          </div>
+          <h4 class="explanation-card__heading">Klinik Gerekçe</h4>
+          <p class="explanation-card__body" id="rev-explanation-text">—</p>
+        </div>
       </div>
-
-      <button class="btn btn--primary btn--lg btn--block" id="btn-next-case">
-        <span id="btn-next-case-label">Sonraki Vaka</span>
-        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-      </button>
     </div>
-  </div>
+  </section>
 
-  <!-- ===================== SONUÇ EKRANI ===================== -->
-  <section class="screen screen--results" id="screen-results" aria-live="polite">
-    <div class="results">
-      <div class="results__rank" id="results-rank-icon">🏆</div>
-      <p class="results__eyebrow">Oyun Tamamlandı</p>
-      <h2 class="results__title" id="results-rank-title">Mükemmel Veteriner Teknikeri</h2>
-      <p class="results__subtitle" id="results-rank-desc">Klinik değerlendirme becerileriniz üst düzeyde.</p>
+  <!-- ===================== 6. HER SORUNUN SONUNDA EN ÇOK DOĞRUSU OLAN İLK 3 ===================== -->
+  <section class="screen screen--host-leaderboard" id="screen-host-leaderboard" aria-live="polite">
+    <div class="leaderboard-shell">
+      <div class="leaderboard-header">
+        <span class="leaderboard-header__eyebrow" id="lb-eyebrow">Soru 1 / 20 Sonunda</span>
+        <h2 class="leaderboard-header__title">En Çok Doğrusu Olan İlk 3</h2>
+        <p class="leaderboard-header__sub" id="lb-subtitle">Doğru sayısına göre sıralanır (eşitlikte daha hızlı cevaplayan üsttedir)</p>
+      </div>
 
-      <div class="results__grid">
-        <div class="result-stat">
-          <span class="result-stat__value" id="res-score">0</span>
-          <span class="result-stat__label">Toplam Puan</span>
+      <div class="top3-list" id="lb-top3-list">
+        <!-- İlk 3 kartı dinamik oluşturulur -->
+      </div>
+
+      <div class="leaderboard-footer">
+        <span class="leaderboard-footer__stats" id="lb-footer-stats">Toplam 0 katılımcı</span>
+        <button type="button" class="btn btn--kahoot btn--xl" id="btn-next-question">
+          <span>Sonraki Soruya Geç</span>
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== 7. FİNAL PODYUMU (3 -> 2 -> 1 SIRAYLA ÇIKAR) ===================== -->
+  <section class="screen screen--host-podium" id="screen-host-podium" aria-live="polite">
+    <div class="podium-shell">
+      <header class="podium-header">
+        <span class="podium-header__eyebrow">Yarışma Tamamlandı • Final Sonuçları</span>
+        <h2 class="podium-header__title">Bugün Tohumlanır mı? Şampiyonları</h2>
+        <p class="podium-header__cue" id="podium-cue">Dereceler açıklanıyor...</p>
+      </header>
+
+      <!-- PODYUM SAHNESİ: Solda 2., Ortada 1., Sağda 3. — Animasyon sırası: 3 -> 2 -> 1 -->
+      <div class="podium-stage" id="podium-stage">
+        <!-- 2. SIRA -->
+        <div class="podium-slot podium-slot--2" id="podium-slot-2">
+          <div class="podium-winner">
+            <span class="podium-winner__medal">🥈</span>
+            <h3 class="podium-winner__name" id="podium-name-2">—</h3>
+            <span class="podium-winner__correct" id="podium-correct-2">0 Doğru</span>
+            <span class="podium-winner__score" id="podium-score-2">0 Puan</span>
+          </div>
+          <div class="podium-pedestal podium-pedestal--2">
+            <span class="podium-pedestal__rank">2</span>
+          </div>
         </div>
-        <div class="result-stat">
-          <span class="result-stat__value" id="res-success">%0</span>
-          <span class="result-stat__label">Başarı</span>
+
+        <!-- 1. SIRA -->
+        <div class="podium-slot podium-slot--1" id="podium-slot-1">
+          <div class="podium-winner podium-winner--1">
+            <span class="podium-winner__crown">👑</span>
+            <span class="podium-winner__medal">🥇</span>
+            <h3 class="podium-winner__name" id="podium-name-1">—</h3>
+            <span class="podium-winner__correct" id="podium-correct-1">0 Doğru</span>
+            <span class="podium-winner__score" id="podium-score-1">0 Puan</span>
+          </div>
+          <div class="podium-pedestal podium-pedestal--1">
+            <span class="podium-pedestal__rank">1</span>
+          </div>
         </div>
-        <div class="result-stat result-stat--good">
-          <span class="result-stat__value" id="res-correct">0</span>
-          <span class="result-stat__label">Doğru Sayısı</span>
-        </div>
-        <div class="result-stat result-stat--bad">
-          <span class="result-stat__value" id="res-wrong">0</span>
-          <span class="result-stat__label">Yanlış Sayısı</span>
-        </div>
-        <div class="result-stat result-stat--wide">
-          <span class="result-stat__value" id="res-rate">%50</span>
-          <span class="result-stat__label">Nihai Gebelik Oranı</span>
+
+        <!-- 3. SIRA -->
+        <div class="podium-slot podium-slot--3" id="podium-slot-3">
+          <div class="podium-winner">
+            <span class="podium-winner__medal">🥉</span>
+            <h3 class="podium-winner__name" id="podium-name-3">—</h3>
+            <span class="podium-winner__correct" id="podium-correct-3">0 Doğru</span>
+            <span class="podium-winner__score" id="podium-score-3">0 Puan</span>
+          </div>
+          <div class="podium-pedestal podium-pedestal--3">
+            <span class="podium-pedestal__rank">3</span>
+          </div>
         </div>
       </div>
 
-      <div class="results__bar-wrap">
-        <div class="results__bar-track">
-          <div class="results__bar-fill" id="results-bar-fill"></div>
+      <!-- PODYUM ALT AKSİYONLAR (1. açıklandıktan sonra görünür) -->
+      <div class="podium-controls" id="podium-controls">
+        <button type="button" class="btn btn--ghostOnDark" id="btn-replay-podium">🎬 Podyumu Tekrar Oynat</button>
+        <button type="button" class="btn btn--ghostOnDark" id="btn-toggle-fulltable">📋 Tüm Sınıf Sıralaması</button>
+        <button type="button" class="btn btn--ghostOnDark" id="btn-export-csv">📥 Sonuçları İndir (Excel CSV)</button>
+        <button type="button" class="btn btn--kahoot" id="btn-podium-new">Yeni Yarışma Kur</button>
+      </div>
+
+      <!-- TÜM SINIF TABLOSU -->
+      <div class="full-standings" id="full-standings" hidden>
+        <h3 class="full-standings__title">Tüm Katılımcı Sıralaması</h3>
+        <div class="table-wrap">
+          <table class="standings-table">
+            <thead>
+              <tr>
+                <th>Sıra</th>
+                <th>Adı Soyadı</th>
+                <th>Doğru</th>
+                <th>Yanlış / Boş</th>
+                <th>Başarı</th>
+                <th>Hız Puanı</th>
+              </tr>
+            </thead>
+            <tbody id="full-standings-body"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================================
+       ÖĞRENCİ (TELEFON) EKRANLARI
+       ========================================================================= -->
+
+  <!-- 8. ÖĞRENCİ LOBİ BEKLEME -->
+  <section class="screen screen--player" id="screen-player-lobby" aria-live="polite">
+    <div class="player-card player-card--centered">
+      <div class="player-avatar" id="pl-avatar">AY</div>
+      <span class="player-pin-chip">Oda PIN: <strong id="pl-lobby-pin">------</strong></span>
+      <h2 class="player-welcome">Hoş geldin, <span id="pl-lobby-name">—</span>!</h2>
+      <p class="player-sub">Adın tahtadaki listeye eklendi. Herkes girince öğretmen yarışmayı başlatacak.</p>
+      <div class="waiting-indicator">
+        <span class="waiting-dot"></span><span class="waiting-dot"></span><span class="waiting-dot"></span>
+      </div>
+      <p class="player-room-count" id="pl-lobby-count">Sınıfta 1 katılımcı hazır</p>
+      <button type="button" class="link-btn link-btn--muted" id="btn-player-leave">Odadan Ayrıl</button>
+    </div>
+  </section>
+
+  <!-- 9. ÖĞRENCİ SORU CEVAPLAMA EKRANI -->
+  <section class="screen screen--player-game" id="screen-player-question" aria-live="polite">
+    <div class="player-game-shell">
+      <header class="player-hud">
+        <div class="player-hud__user">
+          <strong id="pl-hud-name">—</strong>
+          <span class="player-hud__correct" id="pl-hud-correct">0 Doğru</span>
+        </div>
+        <div class="player-hud__meta">
+          <span class="player-hud__q" id="pl-hud-qnum">1 / 20</span>
+          <span class="player-hud__timer" id="pl-hud-timer">45 sn</span>
+        </div>
+      </header>
+
+      <!-- Arka sıralardaki öğrenciler için kompakt vaka özeti -->
+      <details class="mobile-case-summary" id="pl-case-details" open>
+        <summary class="mobile-case-summary__header">
+          <span id="pl-case-title">Vaka TR-0452</span>
+          <span class="mobile-case-summary__toggle">Vakayı Gör / Gizle</span>
+        </summary>
+        <div class="mobile-case-summary__body" id="pl-case-vitals"></div>
+      </details>
+
+      <!-- 4 BÜYÜK KAHOOT CEVAP BUTONU -->
+      <div class="kahoot-grid kahoot-grid--player" id="pl-choices-grid"></div>
+    </div>
+  </section>
+
+  <!-- 10. ÖĞRENCİ CEVAP VERDİ / SÜRE BEKLENİYOR -->
+  <section class="screen screen--player" id="screen-player-waiting" aria-live="polite">
+    <div class="player-card player-card--centered">
+      <div class="locked-choice-badge" id="pl-locked-badge">▲</div>
+      <h2 class="player-welcome">Cevabın Kaydedildi!</h2>
+      <p class="player-chosen-label" id="pl-locked-text">—</p>
+      <div class="waiting-indicator">
+        <span class="waiting-dot"></span><span class="waiting-dot"></span><span class="waiting-dot"></span>
+      </div>
+      <p class="player-sub">Diğer öğrencilerin cevaplaması bekleniyor...</p>
+    </div>
+  </section>
+
+  <!-- 11. ÖĞRENCİ SORU SONU GERİ BİLDİRİM & İLK 3 ÖZETİ -->
+  <section class="screen screen--player" id="screen-player-feedback" aria-live="polite">
+    <div class="player-card">
+      <div class="pl-result-banner" id="pl-result-banner">
+        <div class="pl-result-banner__icon" id="pl-result-icon">✓</div>
+        <h2 class="pl-result-banner__title" id="pl-result-title">Doğru!</h2>
+        <p class="pl-result-banner__gain" id="pl-result-gain">+1.035 Puan</p>
+      </div>
+
+      <div class="pl-stats-strip">
+        <div class="pl-stat-box">
+          <span class="pl-stat-box__val" id="pl-stat-correct">1</span>
+          <span class="pl-stat-box__lbl">Toplam Doğru</span>
+        </div>
+        <div class="pl-stat-box">
+          <span class="pl-stat-box__val" id="pl-stat-rank">1.</span>
+          <span class="pl-stat-box__lbl">Sınıf Sıran</span>
+        </div>
+        <div class="pl-stat-box">
+          <span class="pl-stat-box__val" id="pl-stat-score">1035</span>
+          <span class="pl-stat-box__lbl">Hız Puanı</span>
         </div>
       </div>
 
-      <div class="panel__actions">
-        <button class="btn btn--primary btn--lg" id="btn-restart">Tekrar Oyna</button>
-        <button class="btn btn--ghost" id="btn-results-menu">Ana Menüye Dön</button>
+      <div class="pl-explain-box">
+        <span class="pl-explain-box__correct" id="pl-correct-decision">Doğru Karar: Bugün Tohumla</span>
+        <p class="pl-explain-box__text" id="pl-explain-text">—</p>
       </div>
+
+      <div class="pl-mini-top3" id="pl-mini-top3" hidden>
+        <h4 class="pl-mini-top3__title">🏆 Şu An İlk 3</h4>
+        <div id="pl-mini-top3-list"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 12. ÖĞRENCİ FİNAL SONUÇ EKRANI -->
+  <section class="screen screen--player" id="screen-player-final" aria-live="polite">
+    <div class="player-card player-card--centered">
+      <div class="pl-final-medal" id="pl-final-medal">🏆</div>
+      <span class="pl-final-eyebrow">Yarışma Tamamlandı</span>
+      <h2 class="player-welcome" id="pl-final-title">Tebrikler!</h2>
+      <p class="pl-final-rank" id="pl-final-rank">1. Sırada Tamamladın</p>
+
+      <div class="pl-stats-strip pl-stats-strip--final">
+        <div class="pl-stat-box">
+          <span class="pl-stat-box__val" id="pl-final-correct">0 / 20</span>
+          <span class="pl-stat-box__lbl">Doğru Sayısı</span>
+        </div>
+        <div class="pl-stat-box">
+          <span class="pl-stat-box__val" id="pl-final-score">0</span>
+          <span class="pl-stat-box__lbl">Toplam Puan</span>
+        </div>
+      </div>
+
+      <div class="pl-mini-top3" id="pl-final-top3" hidden>
+        <h4 class="pl-mini-top3__title">🏆 Final Podyumu (İlk 3)</h4>
+        <div id="pl-final-top3-list"></div>
+      </div>
+
+      <button type="button" class="btn btn--kahoot btn--lg btn--block" id="btn-player-home">Ana Ekrana Dön</button>
     </div>
   </section>
 
 </div>
 
-<script type="module" src="js/game.js"></script>
+<!-- ===================== NASIL OYNANIR MODAL ===================== -->
+<div class="modal-overlay" id="howto-modal" aria-hidden="true">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="howto-title">
+    <h3 class="modal__title" id="howto-title">Nasıl Oynanır?</h3>
+    <ol class="howto-steps">
+      <li><strong>Odayı Kurun:</strong> Öğretmen tahtada <em>Yeni Quiz Odası Kur</em> butonuna basar; ekranda 6 haneli <strong>PIN kodu</strong> ve <strong>QR kod</strong> açılır.</li>
+      <li><strong>Ad Soyad ile Giriş:</strong> Öğrenciler telefonlarıyla QR kodu okutur (veya PIN kodunu girer) ve <strong>Adı Soyadı</strong> yazarak lobiye katılır.</li>
+      <li><strong>Herkes Girince Başlatın:</strong> Tüm isimler tahtada görününce öğretmen quizi başlatır. Klinik vakayı değerlendirip 4 renkli karardan doğru olanı işaretleyin.</li>
+      <li><strong>İlk 3 ve Final Podyumu:</strong> Her sorunun sonunda <strong>en çok doğrusu olan İlk 3</strong> gösterilir (eşitlikte hızlı cevaplayan üsttedir). Son sorudan sonra ise <strong>3., 2. ve 1.</strong> sırayla podyuma çıkar!</li>
+    </ol>
+    <button type="button" class="btn btn--primary btn--block" id="btn-close-howto">Anladım, Kapat</button>
+  </div>
+</div>
+
+<!-- ===================== QR ADRES DÜZENLEME MODAL ===================== -->
+<div class="modal-overlay" id="url-modal" aria-hidden="true">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="url-modal-title">
+    <h3 class="modal__title" id="url-modal-title">Katılım Adresini Ayarla</h3>
+    <p class="modal__desc">Uygulamayı bir web adresine (ör. GitHub Pages, Netlify veya yerel ağ IP adresiniz) yüklediyseniz QR kodun yönlendireceği adresi buradan güncelleyebilirsiniz:</p>
+    <div class="field" style="margin: 14px 0;">
+      <input type="url" id="input-custom-url" class="field__input" placeholder="https://ornek-adres.netlify.app">
+    </div>
+    <div class="modal__actions">
+      <button type="button" class="btn btn--ghost" id="btn-cancel-url">İptal</button>
+      <button type="button" class="btn btn--primary" id="btn-save-url">QR Kodu Güncelle</button>
+    </div>
+  </div>
+</div>
+
+<!-- Harici Kütüphaneler: MQTT (WebSocket gerçek zamanlı iletişim) & QR Kod Üretici -->
+<script
+  src="https://unpkg.com/mqtt@5.10.1/dist/mqtt.min.js"
+  onerror="this.onerror=null;this.src='https://cdn.jsdelivr.net/npm/mqtt@5.10.1/dist/mqtt.min.js';"
+></script>
+<script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js"></script>
+
+<!-- Uygulama Modülleri -->
+<script src="js/questions.js"></script>
+<script src="js/net.js"></script>
+<script src="js/game.js"></script>
 </body>
 </html>
