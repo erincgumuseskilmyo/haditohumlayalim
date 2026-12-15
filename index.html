@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bugün Tohumlanır mı? | Veteriner Teknikeri Eğitim Simülasyonu</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div class="app" id="app">
+
+  <!-- ===================== ANA MENÜ ===================== -->
+  <section class="screen screen--menu is-active" id="screen-menu" aria-live="polite">
+    <div class="menu">
+      <div class="menu__badge">
+        <svg viewBox="0 0 48 48" class="menu__badge-icon" aria-hidden="true">
+          <path d="M24 4c-3 4-8 6-8 13 0 4 3 7 8 7s8-3 8-7c0-7-5-9-8-13Z" fill="currentColor" opacity="0.15"/>
+          <path d="M14 24c-4 3-6 8-6 13a16 16 0 0 0 32 0c0-5-2-10-6-13" stroke="currentColor" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+          <circle cx="24" cy="22" r="6" stroke="currentColor" stroke-width="2.4" fill="none"/>
+          <path d="M24 30v14M17 40h14" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <p class="menu__eyebrow">Klinik Karar Simülasyonu</p>
+      <h1 class="menu__title">Bugün Tohumlanır mı?</h1>
+      <p class="menu__subtitle">Veteriner Teknikeri Eğitim Simülasyonu</p>
+      <p class="menu__description">
+        Bir süt sığırcılığı işletmesinde görevli veteriner teknikeri gibi çalışın.
+        Klinik bulguları ve kızgınlık belirtilerini değerlendirerek
+        doğru suni tohumlama kararını verin. Her karar, gebelik oranınızı etkiler.
+      </p>
+
+      <div class="menu__stats">
+        <div class="menu__stat">
+          <span class="menu__stat-value">20+</span>
+          <span class="menu__stat-label">Klinik Vaka</span>
+        </div>
+        <div class="menu__stat">
+          <span class="menu__stat-value">45<small>sn</small></span>
+          <span class="menu__stat-label">Vaka Süresi</span>
+        </div>
+        <div class="menu__stat">
+          <span class="menu__stat-value">4</span>
+          <span class="menu__stat-label">Karar Seçeneği</span>
+        </div>
+      </div>
+
+      <div class="menu__actions">
+        <button class="btn btn--primary btn--lg" id="btn-start">
+          <span>Oyuna Başla</span>
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <button class="btn btn--ghost btn--lg" id="btn-how-to-play">Nasıl Oynanır</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== NASIL OYNANIR ===================== -->
+  <section class="screen screen--howto" id="screen-howto" aria-live="polite">
+    <div class="panel panel--narrow">
+      <h2 class="panel__title">Nasıl Oynanır</h2>
+
+      <div class="howto__grid">
+        <div class="howto__item">
+          <div class="howto__icon howto__icon--exam" aria-hidden="true">🩺</div>
+          <h3>1. Vakayı İnceleyin</h3>
+          <p>Her vaka için hayvan numarası, ırk, laktasyon, doğum sonrası gün, iştah ve süt verimi gibi temel bilgilerle birlikte <strong>Dış Kızgınlık Belirtileri</strong> (davranış, vulva görünümü, dışarıdan görülen akıntı) ve <strong>İç Kızgınlık Belirtileri</strong> (rektal/vajinal muayenede saptanan uterus, serviks ve ovaryum bulguları) sunulur.</p>
+        </div>
+        <div class="howto__item">
+          <div class="howto__icon howto__icon--decide" aria-hidden="true">⏱️</div>
+          <h3>2. 45 Saniyede Karar Verin</h3>
+          <p>Her vaka için 45 saniyeniz var. Klinik tabloyu bütün olarak değerlendirip dört seçenekten birini işaretleyin: <strong>Bugün Tohumla</strong>, <strong>12 Saat Bekle</strong>, <strong>Takip Et/Tedavi Et</strong> veya <strong>Tohumlama Yapma</strong>.</p>
+        </div>
+        <div class="howto__item">
+          <div class="howto__icon howto__icon--score" aria-hidden="true">📈</div>
+          <h3>3. Puan ve Gebelik Oranı</h3>
+          <p>Doğru kararlar <strong>+10 puan</strong> kazandırır ve gebelik oranınızı yükseltir. Yanlış kararlar <strong>−5 puan</strong> kaybettirir ve gebelik oranınızı düşürür. Süre dolarsa yanıt otomatik olarak yanlış sayılır.</p>
+        </div>
+        <div class="howto__item">
+          <div class="howto__icon howto__icon--feedback" aria-hidden="true">📋</div>
+          <h3>4. Klinik Geri Bildirim</h3>
+          <p>Her yanıttan sonra doğru kararı ve ayrıntılı klinik gerekçesini gösteren bir açıklama kartı görürsünüz. Amaç ezber değil, tabloyu analiz edebilmektir.</p>
+        </div>
+      </div>
+
+      <div class="howto__legend">
+        <span class="legend-chip legend-chip--today">Bugün Tohumla</span>
+        <span class="legend-chip legend-chip--wait12">12 Saat Bekle</span>
+        <span class="legend-chip legend-chip--monitor">Takip Et/Tedavi Et</span>
+        <span class="legend-chip legend-chip--no">Tohumlama Yapma</span>
+      </div>
+
+      <div class="panel__actions">
+        <button class="btn btn--primary btn--lg" id="btn-howto-start">Oyuna Başla</button>
+        <button class="btn btn--ghost" id="btn-howto-back">Ana Menüye Dön</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== OYUN EKRANI ===================== -->
+  <section class="screen screen--game" id="screen-game" aria-live="polite">
+    <header class="hud">
+      <div class="hud__brand">
+        <span class="hud__brand-title">Bugün Tohumlanır mı?</span>
+        <span class="hud__brand-sub">Klinik Değerlendirme Paneli</span>
+      </div>
+
+      <div class="hud__metrics">
+        <div class="metric">
+          <span class="metric__label">Puan</span>
+          <span class="metric__value" id="hud-score">0</span>
+        </div>
+        <div class="metric">
+          <span class="metric__label">Gebelik Oranı</span>
+          <span class="metric__value metric__value--rate" id="hud-rate">%50</span>
+        </div>
+        <div class="metric">
+          <span class="metric__label">Vaka</span>
+          <span class="metric__value" id="hud-case">1 / 20</span>
+        </div>
+      </div>
+
+      <div class="hud__timer" role="timer" aria-label="Kalan süre">
+        <svg viewBox="0 0 64 64" class="timer-ring">
+          <circle cx="32" cy="32" r="27" class="timer-ring__track"/>
+          <circle cx="32" cy="32" r="27" class="timer-ring__progress" id="timer-progress"/>
+        </svg>
+        <span class="hud__timer-value" id="hud-timer">45</span>
+      </div>
+    </header>
+
+    <div class="progress-track" aria-hidden="true">
+      <div class="progress-track__fill" id="progress-fill"></div>
+    </div>
+
+    <main class="case-layout">
+      <article class="case-card" id="case-card">
+        <div class="case-card__top">
+          <div class="case-card__id">
+            <span class="case-card__eyebrow">Vaka Dosyası</span>
+            <h2 class="case-card__animal" id="case-animal">—</h2>
+          </div>
+          <div class="case-card__tag" id="case-difficulty">Zorluk: —</div>
+        </div>
+
+        <dl class="vitals-grid" id="vitals-grid">
+          <!-- JS ile doldurulur -->
+        </dl>
+      </article>
+
+      <aside class="decision-panel">
+        <h3 class="decision-panel__title">Kararınız Nedir?</h3>
+        <!-- Seçenekler her vakada JS tarafından karıştırılarak oluşturulur (ölçme-değerlendirme güvenilirliği için sabit sırada durmaz) -->
+        <div class="decision-buttons" id="decision-buttons"></div>
+      </aside>
+    </main>
+  </section>
+
+  <!-- ===================== SONUÇ POPUP ===================== -->
+  <div class="modal-overlay" id="feedback-overlay">
+    <div class="modal feedback-modal" role="dialog" aria-modal="true" aria-labelledby="feedback-title">
+      <div class="feedback-modal__badge" id="feedback-badge">
+        <span id="feedback-badge-icon">✓</span>
+      </div>
+      <h3 class="feedback-modal__title" id="feedback-title">Doğru</h3>
+      <p class="feedback-modal__points" id="feedback-points">+10 Puan</p>
+
+      <div class="feedback-modal__answer">
+        <span class="feedback-modal__answer-label">Doğru Karar</span>
+        <span class="feedback-modal__answer-value" id="feedback-correct-answer">—</span>
+      </div>
+
+      <div class="feedback-modal__explanation">
+        <h4>Klinik Gerekçe</h4>
+        <p id="feedback-explanation">—</p>
+      </div>
+
+      <button class="btn btn--primary btn--lg btn--block" id="btn-next-case">
+        <span id="btn-next-case-label">Sonraki Vaka</span>
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- ===================== SONUÇ EKRANI ===================== -->
+  <section class="screen screen--results" id="screen-results" aria-live="polite">
+    <div class="results">
+      <div class="results__rank" id="results-rank-icon">🏆</div>
+      <p class="results__eyebrow">Oyun Tamamlandı</p>
+      <h2 class="results__title" id="results-rank-title">Mükemmel Veteriner Teknikeri</h2>
+      <p class="results__subtitle" id="results-rank-desc">Klinik değerlendirme becerileriniz üst düzeyde.</p>
+
+      <div class="results__grid">
+        <div class="result-stat">
+          <span class="result-stat__value" id="res-score">0</span>
+          <span class="result-stat__label">Toplam Puan</span>
+        </div>
+        <div class="result-stat">
+          <span class="result-stat__value" id="res-success">%0</span>
+          <span class="result-stat__label">Başarı</span>
+        </div>
+        <div class="result-stat result-stat--good">
+          <span class="result-stat__value" id="res-correct">0</span>
+          <span class="result-stat__label">Doğru Sayısı</span>
+        </div>
+        <div class="result-stat result-stat--bad">
+          <span class="result-stat__value" id="res-wrong">0</span>
+          <span class="result-stat__label">Yanlış Sayısı</span>
+        </div>
+        <div class="result-stat result-stat--wide">
+          <span class="result-stat__value" id="res-rate">%50</span>
+          <span class="result-stat__label">Nihai Gebelik Oranı</span>
+        </div>
+      </div>
+
+      <div class="results__bar-wrap">
+        <div class="results__bar-track">
+          <div class="results__bar-fill" id="results-bar-fill"></div>
+        </div>
+      </div>
+
+      <div class="panel__actions">
+        <button class="btn btn--primary btn--lg" id="btn-restart">Tekrar Oyna</button>
+        <button class="btn btn--ghost" id="btn-results-menu">Ana Menüye Dön</button>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<script type="module" src="js/game.js"></script>
+</body>
+</html>
