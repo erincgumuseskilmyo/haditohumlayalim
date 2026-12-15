@@ -1,18 +1,15 @@
 // game.js
 // Bugün Tohumlanır mı? — Oyun Motoru
-// Ekran yönetimi, zamanlayıcı, puanlama, geri bildirim ve sonuç mantığını içerir.
+// Ekran yönetimi, puanlama, geri bildirim ve sonuç mantığını içerir.
 
 import { questions, DECISIONS } from "./questions.js";
 
 /* =========================================================
    Sabitler
    ========================================================= */
-const TIME_PER_CASE = 45; // saniye
 const POINTS_CORRECT = 10;
 const POINTS_WRONG = -5;
 const RATE_STEP = 4; // her doğru/yanlış kararda gebelik oranı değişimi
-const TIMER_RADIUS = 27;
-const TIMER_CIRCUMFERENCE = 2 * Math.PI * TIMER_RADIUS;
 
 // Karar seçenekleri: her vaka için sırası karıştırılarak render edilir.
 // Bu sayede öğrenci butonların sabit konumuna göre değil, klinik tabloya
@@ -55,10 +52,7 @@ const state = {
   pregnancyRate: 50, // % olarak başlar
   correctCount: 0,
   wrongCount: 0,
-  timeLeft: TIME_PER_CASE,
-  timerId: null,
   answered: false,
-  lastAnswerWasTimeout: false,
 };
 
 /* =========================================================
@@ -82,9 +76,6 @@ const dom = {
   hudScore: document.getElementById("hud-score"),
   hudRate: document.getElementById("hud-rate"),
   hudCase: document.getElementById("hud-case"),
-  hudTimer: document.getElementById("hud-timer"),
-  timerWrap: document.querySelector(".hud__timer"),
-  timerProgress: document.getElementById("timer-progress"),
   progressFill: document.getElementById("progress-fill"),
 
   caseAnimal: document.getElementById("case-animal"),
@@ -210,51 +201,6 @@ function renderCase() {
   dom.progressFill.style.width = `${((state.currentIndex) / state.order.length) * 100}%`;
 
   state.answered = false;
-  state.lastAnswerWasTimeout = false;
-  startTimer();
-}
-
-/* =========================================================
-   Zamanlayıcı
-   ========================================================= */
-function startTimer() {
-  stopTimer();
-  state.timeLeft = TIME_PER_CASE;
-  updateTimerDisplay();
-
-  state.timerId = window.setInterval(() => {
-    state.timeLeft -= 1;
-    updateTimerDisplay();
-
-    if (state.timeLeft <= 0) {
-      stopTimer();
-      handleTimeout();
-    }
-  }, 1000);
-}
-
-function stopTimer() {
-  if (state.timerId) {
-    window.clearInterval(state.timerId);
-    state.timerId = null;
-  }
-}
-
-function updateTimerDisplay() {
-  dom.hudTimer.textContent = String(Math.max(state.timeLeft, 0));
-  const fraction = clamp(state.timeLeft / TIME_PER_CASE, 0, 1);
-  dom.timerProgress.style.strokeDasharray = String(TIMER_CIRCUMFERENCE);
-  dom.timerProgress.style.strokeDashoffset = String(TIMER_CIRCUMFERENCE * (1 - fraction));
-  dom.timerWrap.classList.toggle("is-urgent", state.timeLeft <= 10);
-}
-
-function handleTimeout() {
-  if (state.answered) return;
-  state.answered = true;
-  state.lastAnswerWasTimeout = true;
-  applyResult(false, null);
-  highlightAnswers(null);
-  openFeedback(false, true);
 }
 
 /* =========================================================
@@ -263,13 +209,12 @@ function handleTimeout() {
 function handleDecision(choice) {
   if (state.answered) return;
   state.answered = true;
-  stopTimer();
 
   const q = currentCase();
   const isCorrect = choice === q.correct;
   applyResult(isCorrect, choice);
   highlightAnswers(choice);
-  openFeedback(isCorrect, false);
+  openFeedback(isCorrect);
 }
 
 function applyResult(isCorrect, chosen) {
@@ -305,12 +250,12 @@ function highlightAnswers(chosen) {
 /* =========================================================
    Geri Bildirim Popup
    ========================================================= */
-function openFeedback(isCorrect, wasTimeout) {
+function openFeedback(isCorrect) {
   const q = currentCase();
 
   dom.feedbackBadge.className = "feedback-modal__badge " + (isCorrect ? "feedback-modal__badge--correct" : "feedback-modal__badge--wrong");
   dom.feedbackBadgeIcon.textContent = isCorrect ? "✓" : "✕";
-  dom.feedbackTitle.textContent = wasTimeout ? "Süre Doldu" : isCorrect ? "Doğru" : "Yanlış";
+  dom.feedbackTitle.textContent = isCorrect ? "Doğru" : "Yanlış";
   dom.feedbackPoints.textContent = isCorrect ? `+${POINTS_CORRECT} Puan` : `${POINTS_WRONG} Puan`;
   dom.feedbackCorrectAnswer.textContent = DECISIONS[q.correct];
   dom.feedbackExplanation.textContent = q.explanation;
@@ -345,8 +290,6 @@ function computeRank(successPercent) {
 }
 
 function showResults() {
-  stopTimer();
-
   const total = state.order.length;
   const successPercent = total > 0 ? Math.round((state.correctCount / total) * 100) : 0;
   const rank = computeRank(successPercent);
